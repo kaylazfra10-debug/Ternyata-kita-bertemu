@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ternyata, kita bertemu.</title>
+<meta name="claude:search" content="A personal gift website in casual Indonesian-English with clickable appreciation cards, reminders, a quiz, open-when envelopes, a falling word game and music. Minimal editorial style in navy, ivory and burgundy.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#111a30;--ivory:#f1ebdd;--wine:#73323f;--choco:#3b2a24;--beige:#d8c7ab;--paper:var(--ivory);--ink:var(--choco);--accent:var(--wine);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#221915;--ink:#ecdfcb;--accent:#d8959f;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#221915;--ink:#ecdfcb;--accent:#d8959f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--paper);color:var(--ink);font:16px/1.7 "DM Sans",system-ui,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:300}
+h1{font-size:clamp(3.2rem,12vw,8rem);line-height:1;letter-spacing:-.03em;margin:1rem 0;max-width:9ch}
+h2{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin-bottom:1.5rem}
+section{padding:clamp(4.5rem,11vw,8rem) 7vw}
+.wrap{max-width:720px;margin:auto}
+.navy{background:var(--navy);color:var(--ivory);--accent:#dca0a8}
+.wine{background:var(--wine);color:var(--ivory);--accent:var(--beige)}
+.full{min-height:100svh;display:flex;align-items:center}
+.full .wrap{width:100%}
+.copy p{margin-bottom:1.2em;max-width:44ch;font:300 1.25rem/1.7 Fraunces,Georgia,serif}
+button{font:inherit;color:inherit;background:none;border:1px solid currentColor;padding:.75rem 1.2rem;cursor:pointer;transition:opacity .25s,transform .25s}
+button:hover{opacity:.7}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.list button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #9a866c;padding:1.2rem .2rem;font:300 1.2rem/1.6 Fraunces,Georgia,serif}
+.list{border-bottom:1px solid #9a866c}
+.list button span{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.say{min-height:3.5rem;margin-top:1.5rem;font:italic 300 1.35rem/1.55 Fraunces,Georgia,serif;color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.envs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.env{aspect-ratio:8/5;position:relative;overflow:hidden;background:var(--beige);color:var(--choco);border:0;text-align:center;display:flex;align-items:flex-end;justify-content:center;padding:1rem;font:italic 300 1.05rem/1.35 Fraunces,Georgia,serif}
+.env::before{content:"";position:absolute;inset:0 0 45% 0;background:#c6b08e;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .35s;transform-origin:top}
+.env:hover{opacity:1}.env:hover::before,.env:focus-visible::before{transform:scaleY(.65)}
+#sky{position:relative;height:340px;overflow:hidden;border:1px solid var(--accent)}
+.drop{position:absolute;top:0;border:0;font:italic 300 1.35rem Fraunces,Georgia,serif;white-space:nowrap;animation:fall 7s linear infinite both}
+@keyframes fall{from{top:-60px}to{top:100%}}
+dialog{margin:auto;width:min(90vw,440px);padding:2rem;border:1px solid var(--beige);background:var(--ivory);color:var(--choco);animation:in .4s}
+dialog::backdrop{background:#0b1122d9}
+dialog p{font:300 1.3rem/1.65 Fraunces,Georgia,serif;margin:1rem 0 1.5rem}
+details{border-top:1px solid #9a866c;padding:1.1rem 0}
+summary{cursor:pointer;font:300 1.35rem Fraunces,Georgia,serif}
+details p{margin-top:.6rem;color:var(--accent)}
+#player{position:fixed;left:.8rem;flex-wrap:wrap;justify-content:flex-end;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:.6rem;background:var(--navy);color:var(--ivory);border:1px solid #d8c7ab66;padding:.35rem .7rem;font-size:.8rem}
+#player button{border:0;padding:.3rem}
+.wave{display:flex;gap:2px;height:14px;align-items:center}
+.wave i{width:2px;height:3px;background:var(--beige)}
+.playing .wave i{animation:wave .9s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:-.4s}.wave i:nth-child(3){animation-delay:-.7s}.wave i:nth-child(4){animation-delay:-.2s}
+@keyframes wave{to{height:14px}}
+#main[hidden],#player[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.drop{position:static;margin:1rem}}
+</style>
+</head>
+<body>
+<header class="full navy" style="padding:7vw"><div class="wrap">
+<p class="serif"><em>okay, so... I made something.</em></p>
+<h1>ternyata, kita bertemu.</h1>
+<p style="margin-bottom:2rem;max-width:32ch">out of all the people in this world, we somehow crossed paths.</p>
+<button id="enter">come take a look →</button></div></header>
+<main id="main" hidden>
+<section id="hi"><div class="wrap copy"><h2>hi, you.</h2><div id="hiText"></div></div></section>
+<section class="navy"><div class="wrap"><h2>things I probably don’t say enough.</h2><div id="cards" class="list"></div></div></section>
+<section class="wine"><div class="wrap"><h2>random little reminders.</h2><button id="remind">kasih satu dong</button><p id="reminder" class="say" aria-live="polite"></p></div></section>
+<section><div class="wrap"><h2>how well do you know me?</h2><p id="qText" class="serif" style="font-size:1.5rem"></p><div id="qOpts" class="row"></div><p id="qSay" class="say" aria-live="polite"></p></div></section>
+<section class="navy"><div class="wrap"><h2>open when...</h2><div id="envs" class="envs"></div></div></section>
+<section><div class="wrap"><h2>catch the words.</h2><p id="count" style="margin-bottom:1rem" aria-live="polite"></p><div id="sky"></div><p id="win" class="say"></p><button id="again">main lagi</button></div></section>
+<section class="wine"><div class="wrap"><h2>Can I ask you something?</h2><p class="serif" style="font-size:1.6rem">Are you aware that I’m actually really glad we met?</p><div class="row"><button id="yes">yes, aware</button><button id="no">hmm, not really</button></div><p id="answer" class="say" aria-live="polite"></p></div></section>
+<section><div class="wrap"><h2>random things worth remembering.</h2><div id="archive"></div><p class="serif" style="margin-top:2.5rem"><em>A little note:</em></p><p id="note" class="say" style="margin-top:.5rem"></p></div></section>
+<section class="full navy"><div class="wrap copy"><h2>anyway, one last thing.</h2><div id="endText"></div><p><em>made with genuine affection, just for you.</em></p><button id="over">start over ↗</button></div></section>
+</main>
+<div id="player" hidden><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="status">Romansa ke Masa Depan</span><button id="play">pause</button><button id="mute">mute</button><label style="cursor:pointer;text-decoration:underline">pilih lagu<input id="pick" type="file" accept="audio/*" hidden></label><a href="https://open.spotify.com/search/Romansa%20Ke%20Masa%20Depan%20Glenn%20Fredly" target="_blank" rel="noopener" style="color:inherit">Spotify</a></div>
+<audio id="song" loop preload="auto"></audio>
+<dialog id="box"><h3 id="boxTitle" class="serif"></h3><p id="boxText"></p><form method="dialog"><button>tutup</button></form></dialog>
+<script>
+/* ========= EDIT SEMUA TEKS DI SINI ========= */
+const C={
+music:"music.mp3", // put your MP3 next to this page with this name
+hi:["So, where do I even start?","I just wanted to make something for you. Nothing too fancy, just a little reminder that I’m genuinely glad we met.","And yes, I actually spent time making this. You’re welcome."],
+cards:["First of all, thank you for existing. Sounds random, but I’m serious.","I genuinely enjoy talking to you. Even when the conversation is about absolutely nothing.","You make ordinary days a little more interesting. And I think that’s pretty nice.","I’m glad I got to know the person behind your name, not just another random person on the internet.","Just so you know, I appreciate having you around. A lot, actually."],
+reminders:["Have you eaten? Go eat something.","Don’t be too hard on yourself today, okay?","Just a reminder that you’re appreciated.","Hope something nice happens to you today.","Anyway, glad you’re here.","Minum dulu. Yes, sekarang.","Kalau capek, istirahat. It’s not a competition."],
+// [question, [choices], index of right answer]
+quiz:[["Kalau aku bilang “otw”, artinya…",["beneran otw","baru mau mandi","masih rebahan"],1],["Kalau aku lagi kangen, biasanya aku…",["bilang langsung","kirim meme random","pura-pura sibuk"],1],["My comfort food is probably…",["mie instan","nasi goreng","salad, obviously"],1],["Siapa yang paling sering bilang “bentar lagi tidur”?",["me","you","dua-duanya"],2]],
+results:["Hmm. We need to talk more. Like, a lot more. Aku sih nggak keberatan.","Not bad! Lowkey impressed you noticed that much.","Full score?? Okay, you know me too well. Agak bahaya, honestly."],
+envelopes:[["you’re having a bad day","Hey. You don’t have to fix everything tonight. Makan dulu, rest, and if you wanna rant, I’m listening."],["you miss me","Honestly? Just chat aku. You don’t need a reason. “Hai” is more than enough."],["you’re bored","Send me the most random thing around you right now. I’ll rate it, very professionally."],["you need a little reassurance","You’re doing okay. I mean it. Pelan-pelan juga tetap jalan, you know."],["you feel like nobody appreciates you","I do. For real. Not only when you’re being useful or fun, but just you, being around."]],
+words:["memories","random talks","tomorrow","laughter","you"],
+gameEnd:"Look at that. Somehow, everything leads back to you. Kinda funny, isn’t it?",
+archive:[
+["01. inside jokes",["Some jokes are funny for absolutely no reason, and somehow we keep bringing them up.","Hal-hal random yang kalau diceritakan ke orang lain mungkin nggak lucu, but we get it.","I swear, some of our conversations need their own dictionary.","The kind of humor that only makes sense to us. Honestly, that's enough."]],
+["02. random conversations",["Dari obrolan penting sampai topik yang bahkan nggak jelas awalnya dari mana.","Somehow, we always find something to talk about.","I like how we can talk about the most random things and never really run out of topics.","Even the simplest conversations are worth remembering."]],
+["03. favorite shared moments",["The first time we talked. A pretty ordinary moment, but look where we are now.","Those conversations that made me forget what time it was.","Moments when we laughed over something so unserious.","Nothing particularly extraordinary, just moments I'm glad happened."]],
+["04. little habits",["The way you tell stories. I could probably recognize your way of texting by now.","Your little reactions to random things.","The way you sometimes make a simple conversation more interesting.","Things you probably don't notice about yourself, but I do."]],
+["05. things only we understand",["Context that would take approximately twenty minutes to explain to another person.","Words that somehow became our own little language.","Conversations that would make absolutely no sense without the backstory.","Little references that instantly remind me of you."]]],
+archiveNote:"I guess that's what makes knowing someone interesting. You collect all these little things without even realizing it. And eventually, they become memories you wouldn't want to forget.",
+ending:["I don’t really know how to put this into words without sounding cheesy, so I’ll keep it simple.","Thank you for coming into my life. Thank you for all the random little moments, the conversations, and simply being yourself.","I don’t know what happens next, but I hope we get to make more memories along the way.","And yeah, I’m really glad it was you."]
+};
+/* ========= nggak perlu edit di bawah ini ========= */
+const $=id=>document.getElementById(id);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+C.hi.forEach(t=>$("hiText").append(el("p",t)));
+C.ending.forEach(t=>$("endText").append(el("p",t)));
+
+const song=$("song");song.src=C.music;
+const sync=()=>{const on=!song.paused;$("player").classList.toggle("playing",on&&!song.muted);$("play").textContent=on?"pause":"play";$("mute").textContent=song.muted?"unmute":"mute"};
+const noSong=()=>{$("status").textContent="puter lagunya:";sync()};
+song.onplay=song.onpause=song.onvolumechange=sync;song.onerror=noSong;
+const play=()=>song.play().catch(()=>{if(song.error)noSong();else sync()});
+$("enter").onclick=()=>{$("main").hidden=false;$("player").hidden=false;if(song.paused)play();$("hi").scrollIntoView()};
+$("play").onclick=()=>song.paused?play():song.pause();
+$("mute").onclick=()=>song.muted=!song.muted;
+$("pick").onchange=e=>{const f=e.target.files[0];if(!f)return;song.src=URL.createObjectURL(f);$("status").textContent="Romansa ke Masa Depan";play()};
+
+C.cards.forEach((t,i)=>{const n="0"+(i+1),b=el("button",n+" — tap to open");b.setAttribute("aria-expanded","false");
+  b.onclick=()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.replaceChildren(el("span",o?n+" — "+t:n+" — tap to open"))};$("cards").append(b)});
+
+let last=-1;
+$("remind").onclick=()=>{last=(last+1)%C.reminders.length;$("reminder").textContent=C.reminders[last]};
+
+let q=0,score=0;
+function quiz(){
+  const o=$("qOpts");o.replaceChildren();
+  if(q>=C.quiz.length){$("qText").textContent="Score kamu: "+score+"/"+C.quiz.length;
+    $("qSay").textContent=C.results[score===C.quiz.length?2:score>=C.quiz.length/2?1:0];
+    const b=el("button","coba lagi");b.onclick=()=>{q=score=0;$("qSay").textContent="";quiz()};o.append(b);return}
+  const [text,choices,right]=C.quiz[q];$("qText").textContent=text;
+  choices.forEach((c,i)=>{const b=el("button",c);b.onclick=()=>{if(i===right)score++;
+    $("qSay").textContent=i===right?"Yup, correct. Noted, you pay attention.":"Salah dikit. Jawabannya “"+choices[right]+"”.";
+    const n=el("button","next");n.onclick=()=>{q++;$("qSay").textContent="";quiz()};o.replaceChildren(n);n.focus()};o.append(b)})
+}
+quiz();
+
+C.envelopes.forEach(([when,msg])=>{const b=el("button","open when "+when,"env");
+  b.onclick=()=>{$("boxTitle").textContent="open when "+when;$("boxText").textContent=msg;$("box").showModal()};$("envs").append(b)});
+
+let got=0;
+function game(){
+  got=0;$("sky").replaceChildren();$("win").textContent="";
+  const tally=()=>$("count").textContent="Tap the words as they fall. "+got+"/"+C.words.length+" collected.";
+  C.words.forEach((w,i)=>{const b=el("button",w,"drop");b.style.left=[4,48,18,56,32][i%5]+"%";b.style.animationDelay=i*1.4+"s";
+    b.onclick=()=>{b.remove();got++;tally();if(got===C.words.length)$("win").textContent=C.gameEnd};$("sky").append(b)});
+  tally()
+}
+$("again").onclick=game;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){game();o.disconnect()}}).observe($("sky"));
+
+$("yes").onclick=()=>$("answer").textContent="Oh, good. But aware doang atau glad juga? Asking for a friend. The friend is me.";
+let no=0;
+$("no").onclick=()=>{const l=["Seriously?? Aku bikin satu website, lho.","Okay, now you know. No more excuses.","You just wanna hear it again, kan? Fine. I’m really glad."];$("answer").textContent=l[Math.min(no++,2)]};
+
+C.archive.forEach(([t,lines])=>{const d=el("details"),u=el("ul");u.style.cssText="margin-top:.8rem;padding-left:1.1rem";lines.forEach(l=>u.append(el("li",l)));d.append(el("summary",t),u);$("archive").append(d)});
+$("note").textContent=C.archiveNote;
+
+$("over").onclick=()=>{q=score=no=0;last=-1;["qSay","reminder","answer"].forEach(i=>$(i).textContent="");quiz();game();
+  document.querySelectorAll("details").forEach(d=>d.open=false);document.querySelectorAll('[aria-expanded="true"]').forEach(b=>b.click());scrollTo(0,0)};
+</script>
+</body>
+</html>
